@@ -21,7 +21,7 @@ function startSolo() {
         <div class="subject-container">
             ${subjects.map((subject, index) => `
                 <button class="subject-card"
-                    onclick="selectSubject('${subject}')">
+                    onclick="selectSubject(${index})">
                     <h3>Subject ${index + 1}</h3>
                     <p>${subject}</p>
                 </button>
@@ -29,13 +29,42 @@ function startSolo() {
         </div>
     `;
 
-    gameArea.scrollIntoView({
-        behavior: "smooth"
-    });
+    gameArea.scrollIntoView({ behavior: "smooth" });
 }
 
-function selectSubject(subject) {
-    alert("You selected: " + subject);
+function selectSubject(index) {
+    const subject = subjects[index];
+    const gameArea = document.getElementById("game-area");
+
+    gameArea.innerHTML = `
+        <h2>${subject}</h2>
+        <p>Choose Your Difficulty</p>
+
+        <div class="mode-container">
+            <div class="mode-card">
+                <h3>Easy</h3>
+                <button onclick="startQuiz('${index}', 'Easy')">Select</button>
+            </div>
+
+            <div class="mode-card">
+                <h3>Medium</h3>
+                <button onclick="startQuiz('${index}', 'Medium')">Select</button>
+            </div>
+
+            <div class="mode-card">
+                <h3>Hard</h3>
+                <button onclick="startQuiz('${index}', 'Hard')">Select</button>
+            </div>
+        </div>
+    `;
+}
+
+function startQuiz(index, difficulty) {
+    alert(
+        "Subject: " + subjects[index] +
+        "\nDifficulty: " + difficulty +
+        "\nYour quiz is coming next!"
+    );
 }
 
 function startMultiplayer() {
