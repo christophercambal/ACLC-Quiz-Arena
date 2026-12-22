@@ -20,14 +20,32 @@ function startSolo() {
 
         <div class="subject-container">
             ${subjects.map((subject, index) => `
-                <button class="subject-card"
-                    onclick="selectSubject(${index})">
+                <button type="button"
+                    class="subject-card"
+                    data-action="subject"
+                    data-index="${index}">
                     <h3>Subject ${index + 1}</h3>
                     <p>${subject}</p>
                 </button>
             `).join("")}
         </div>
     `;
+
+    gameArea.onclick = function(event) {
+        const button = event.target.closest("button");
+
+        if (!button) return;
+
+        const index = Number(button.dataset.index);
+
+        if (button.dataset.action === "subject") {
+            selectSubject(index);
+        }
+
+        if (button.dataset.action === "difficulty") {
+            startQuiz(index, button.dataset.difficulty);
+        }
+    };
 
     gameArea.scrollIntoView({ behavior: "smooth" });
 }
@@ -41,22 +59,25 @@ function selectSubject(index) {
         <p>Choose Your Difficulty</p>
 
         <div class="mode-container">
-            <div class="mode-card">
-                <h3>Easy</h3>
-                <button onclick="startQuiz('${index}', 'Easy')">Select</button>
-            </div>
-
-            <div class="mode-card">
-                <h3>Medium</h3>
-                <button onclick="startQuiz('${index}', 'Medium')">Select</button>
-            </div>
-
-            <div class="mode-card">
-                <h3>Hard</h3>
-                <button onclick="startQuiz('${index}', 'Hard')">Select</button>
-            </div>
+            ${["Easy", "Medium", "Hard"].map(difficulty => `
+                <div class="mode-card">
+                    <h3>${difficulty}</h3>
+                    <button type="button"
+                        data-action="difficulty"
+                        data-index="${index}"
+                        data-difficulty="${difficulty}">
+                        Select
+                    </button>
+                </div>
+            `).join("")}
         </div>
+
+        <button type="button" onclick="startSolo()">
+            Back to Subjects
+        </button>
     `;
+
+    gameArea.scrollIntoView({ behavior: "smooth" });
 }
 
 function startQuiz(index, difficulty) {
