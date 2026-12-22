@@ -37,9 +37,61 @@ main {
     margin: auto;
 }
 
-main h2 {
+h2 {
     text-align: center;
     margin-bottom: 25px;
+    color: #f8fafc;
+}
+
+.game-modes {
+    margin-bottom: 45px;
+}
+
+.mode-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.mode-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 28px 18px;
+    text-align: center;
+}
+
+.mode-card h3 {
+    color: #38bdf8;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.mode-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.mode-card button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+}
+
+.mode-card button:hover {
+    background: #0369a1;
+}
+
+.subjects {
+    margin-bottom: 30px;
 }
 
 .subject-container {
