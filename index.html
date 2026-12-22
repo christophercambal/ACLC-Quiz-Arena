@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ACLC Quiz Arena</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -25,16 +25,21 @@
                 <div class="mode-card">
                     <h3>🎯 Solo Mode</h3>
                     <p>Challenge yourself and earn points!</p>
-                    <button>Play Solo</button>
+                    <button onclick="startSolo()">Play Solo</button>
                 </div>
 
                 <div class="mode-card">
                     <h3>👥 Multiplayer</h3>
                     <p>Play and compete with classmates!</p>
-                    <button>Create or Join Room</button>
+                    <button onclick="startMultiplayer()">Create or Join Room</button>
                 </div>
 
             </div>
+        </section>
+
+        <section id="game-area" style="display: none;">
+            <h2>Welcome to Solo Mode!</h2>
+            <p>Your quiz adventure starts here.</p>
         </section>
 
         <section class="subjects">
@@ -82,5 +87,6 @@
 
     </main>
 
+    <script src="script.js"></script>
 </body>
 </html>
